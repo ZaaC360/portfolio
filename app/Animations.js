@@ -237,24 +237,17 @@ export default function Animations() {
       gsap.ticker.add(trackMask);
 
       // slide exactly the overflow, so the last word ends at the right edge on any screen size.
-      // Phones stack the words instead (no overflow, x stays 0), so the pin shrinks to nothing.
+      // Phones show the ticker below instead (the h1 is screen-reader only), so no pin there.
       const aboutH1 = document.querySelector(".about h1");
       gsap.to(aboutH1, {
-        x: () => -(aboutH1.scrollWidth - aboutH1.clientWidth),
+        x: () => (phone() ? 0 : -(aboutH1.scrollWidth - aboutH1.clientWidth)),
         scrollTrigger: { trigger: ".about", start: "top top", end: () => (phone() ? "+=1" : "+=3000"), scrub: 2, pin: true, invalidateOnRefresh: true },
       });
-      // phones: the stacked words rise out of their lines one after another as the section
-      // scrolls in (on desktop the offset is 0, so this does nothing)
-      gsap.fromTo(
-        ".about-word > span",
-        { yPercent: () => (phone() ? 105 : 0) },
-        {
-          yPercent: 0,
-          ease: "power2.out",
-          stagger: 0.25,
-          scrollTrigger: { trigger: ".about", start: "top 85%", end: "top 15%", scrub: 1, invalidateOnRefresh: true },
-        }
-      );
+      // phones: the two ticker rows slide opposite ways while the section crosses the screen
+      // (hidden on desktop, so these do nothing there)
+      const tickerScroll = { trigger: ".about", start: "top bottom", end: "bottom top", scrub: 1 };
+      gsap.fromTo(".ticker-row:nth-child(1)", { xPercent: -45 }, { xPercent: -15, ease: "none", scrollTrigger: tickerScroll });
+      gsap.fromTo(".ticker-row:nth-child(2)", { xPercent: -15 }, { xPercent: -45, ease: "none", scrollTrigger: { ...tickerScroll } });
 
       // Selected Work: pinned for two screens of scroll, dropping one card at each quarter
       // (3 drops); scrolling back up stands them up again. Clicks still drop extra cards.

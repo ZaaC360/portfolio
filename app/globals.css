@@ -327,9 +327,9 @@ nav {
     font-weight: 500;
 }
 
-/* beat the global `* { font-family }` on the word wrappers */
-.about h1 * {
-    font-family: inherit;
+/* phones only (see the max-width: 768px block): two rows that slide opposite ways */
+.about-ticker {
+    display: none;
 }
 
 /* ---------- Let's Talk: "the brief", a fill-in-the-blanks letter ---------- */
@@ -1132,28 +1132,47 @@ html.intro-seen .loader > * {
         border-radius: 10px;
     }
 
-    /* one word per line, the longest (SPECIALIST.) as wide as the screen; capped by height so
-       four lines always fit. Animations.js raises each word out of its line on scroll. */
-    .about h1 {
-        font-size: min(calc((100vw - 2rem) / 2.24), 21vh); /* 2.24em = SPECIALIST. in MyFont 500 */
-        line-height: 0.92;
-    }
-
-    .about-word {
-        display: block;
-        overflow: hidden; /* the mask the word rises out of */
-    }
-
-    .about-word > span {
-        display: inline-block; /* transforms need a box */
-    }
-
-    /* column flex: centres the headline vertically but keeps its width = screen */
+    /* the one-line headline only works sliding across a wide screen: on phones it stays for
+       screen readers and the ticker rows below show it, moved by Animations.js on scroll */
     .about {
-        height: 100vh;
+        padding: 14vh 0;
+    }
+
+    .about h1 {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    .about-ticker {
+        display: block;
+    }
+
+    .ticker-row {
         display: flex;
-        flex-direction: column;
-        justify-content: center;
+        width: max-content;
+        font-family: "MyFont";
+        font-weight: 500;
+        font-size: 23vw;
+        line-height: 0.95;
+        text-transform: uppercase;
+        white-space: nowrap;
+    }
+
+    .ticker-row span {
+        font-family: inherit;
+        display: flex;
+        align-items: center;
+    }
+
+    .ticker-dot {
+        width: 0.14em;
+        height: 0.14em;
+        margin: 0 0.22em;
+        border-radius: 50%;
+        background: #ffd632;
     }
 
     /* Poster 1.1x the desktop-fit size, centred on the screen rather than below the header */
@@ -1331,9 +1350,11 @@ html.intro-seen .loader > * {
         background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 34' fill='none' stroke='%23000' stroke-width='1.2' stroke-linejoin='round'%3E%3Cpath d='M7 34V1M1 7l6-6 6 6'/%3E%3C/svg%3E") center / contain no-repeat;
     }
 
+    /* phones: as tall as the brief needs; a full screen left big black gaps around it */
     .letsTalk {
+        min-height: 0;
         border-radius: 24px 24px 0 0;
-        padding: 12vh 1rem 10vh;
+        padding: 8vh 1rem 6vh;
     }
 
     .brief-line {

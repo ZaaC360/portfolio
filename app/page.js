@@ -68,16 +68,19 @@ export default function Home() {
         </div>
       </section>
 
-      {/* one line sliding sideways on desktop; on phones each word is its own line (globals.css) */}
+      {/* one line sliding sideways on desktop; on phones the h1 is kept for screen readers and
+          two ticker rows slide opposite ways with the scroll instead (globals.css, Animations.js) */}
       <section className="about" id="about">
-        <h1>
-          {["Artistic", "coder.", "MERN", "Specialist."].map((w, i) => (
-            <span className="about-word" key={w}>
-              {i > 0 && " "}
-              <span>{w}</span>
-            </span>
+        <h1> Artistic coder. MERN Specialist.</h1>
+        <div className="about-ticker" aria-hidden="true">
+          {["Artistic coder", "MERN specialist"].map((t) => (
+            <p className="ticker-row" key={t}>
+              {Array.from({ length: 4 }, (_, i) => (
+                <span key={i}>{t}<i className="ticker-dot" /></span>
+              ))}
+            </p>
           ))}
-        </h1>
+        </div>
       </section>
 
       <section className="artwork" id="artworks">
