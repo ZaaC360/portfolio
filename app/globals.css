@@ -146,9 +146,9 @@ nav {
 /* fade gradient INTERSECT (full EXCLUDE silhouette) */
 .dev-dark {
     color: black;
-    -webkit-mask-image: linear-gradient(to bottom, #000 70%, rgba(0, 0, 0, 0.1) 100%), linear-gradient(#000 0 0), url("/imgs/me-cutout.png");
+    -webkit-mask-image: linear-gradient(to bottom, #000 70%, rgba(0, 0, 0, 0.1) 100%), linear-gradient(#000 0 0), url("/imgs/me-cutout.webp");
     -webkit-mask-composite: source-in, xor;
-    mask-image: linear-gradient(to bottom, #000 70%, rgba(0, 0, 0, 0.1) 100%), linear-gradient(#000 0 0), url("/imgs/me-cutout.png");
+    mask-image: linear-gradient(to bottom, #000 70%, rgba(0, 0, 0, 0.1) 100%), linear-gradient(#000 0 0), url("/imgs/me-cutout.webp");
     mask-composite: intersect, exclude;
     /* --sil-* are set every frame by Animations.js so the silhouette follows the photo as layers split */
     mask-size: 100% 100%, 100% 100%, var(--sil-size, 100% 100%);
@@ -159,8 +159,8 @@ nav {
 
 .dev-light {
     color: rgba(255, 255, 255, 0.85);
-    -webkit-mask-image: url("/imgs/me-cutout.png");
-    mask-image: url("/imgs/me-cutout.png");
+    -webkit-mask-image: url("/imgs/me-cutout.webp");
+    mask-image: url("/imgs/me-cutout.webp");
     mask-size: var(--sil-size, 100% 100%);
     -webkit-mask-size: var(--sil-size, 100% 100%);
     mask-position: var(--sil-pos, 0 0);

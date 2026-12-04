@@ -51,7 +51,7 @@ export default function Home() {
           <div className="layer plate"></div>
           <h1 className="layer box text-upper" aria-label="Creative Developer"><span className="stretch">Creative</span><span className="layer-dot"></span></h1>
           <div className="layer box layer-photo">
-            <img src="/imgs/me-cutout.png" alt="me" />
+            <img src="/imgs/me-cutout.webp" alt="me" />
           </div>
           <p className="layer box text-lower" aria-hidden="true">
             <span className="dev-dark"><span className="stretch">Developer</span></span>
