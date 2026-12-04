@@ -204,6 +204,89 @@ nav {
     background: #ffd632;
 }
 
+/* Tall phones: the square poster fills only half the screen. Poster and this block are
+   centred together below the header, so the first screen says who and what next. */
+.hero-intro {
+    display: none;
+}
+
+@media (max-width: 768px) and (max-aspect-ratio: 2/3) {
+    .hero {
+        --intro: 120px; /* shortcut: .hero-intro's height, update if its content changes */
+        --group-top: calc((100vh - 66px - var(--box) - var(--intro)) / 2); /* 66px = mobile header */
+    }
+
+    .hero .box { /* .hero: beats the plain phone .box rule further down */
+        top: var(--group-top);
+    }
+
+    .hero-intro {
+        position: absolute;
+        left: 1rem;
+        right: 1rem;
+        top: calc(var(--group-top) + var(--box));
+        height: var(--intro);
+        box-sizing: border-box;
+        padding-top: 32px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 18px;
+    }
+
+    .hero-status {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+        color: #555;
+    }
+
+    .hero-status::before {
+        content: "";
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #ffd632;
+    }
+
+    .hero-actions {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+    }
+
+    .hero-cta {
+        display: inline-flex;
+        align-items: center;
+        min-height: 48px;
+        padding: 0 22px;
+        border-radius: 999px;
+        background: #000;
+        color: #fff;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .hero-cta:hover,
+    .hero-cta:focus-visible {
+        background: #ffd632;
+        color: #000;
+    }
+
+    .hero-link {
+        display: inline-flex;
+        align-items: center;
+        min-height: 48px;
+        color: #000;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: underline;
+        text-underline-offset: 4px;
+    }
+}
+
 .menulist a {
     color: inherit;
     text-decoration: none;
@@ -235,6 +318,11 @@ nav {
     font-size: 480px;
     font-family: "MyFont";
     font-weight: 500;
+}
+
+/* beat the global `* { font-family }` on the word wrappers */
+.about h1 * {
+    font-family: inherit;
 }
 
 /* ---------- Let's Talk: "the brief", a fill-in-the-blanks letter ---------- */
@@ -1019,8 +1107,20 @@ html.intro-seen .loader > * {
         border-radius: 10px;
     }
 
+    /* one word per line, the longest (SPECIALIST.) as wide as the screen; capped by height so
+       four lines always fit. Animations.js raises each word out of its line on scroll. */
     .about h1 {
-        font-size: 200px;
+        font-size: min(calc((100vw - 2rem) / 2.24), 21vh); /* 2.24em = SPECIALIST. in MyFont 500 */
+        line-height: 0.92;
+    }
+
+    .about-word {
+        display: block;
+        overflow: hidden; /* the mask the word rises out of */
+    }
+
+    .about-word > span {
+        display: inline-block; /* transforms need a box */
     }
 
     /* column flex: centres the headline vertically but keeps its width = screen */

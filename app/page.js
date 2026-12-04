@@ -58,10 +58,26 @@ export default function Home() {
             <span className="dev-light"><span className="stretch">Developer</span></span>
           </p>
         </div>
+        {/* tall phones only (globals.css): fills the space the square poster leaves below it */}
+        <div className="hero-intro">
+          <p className="hero-status">Open to new projects · Remote, any timezone</p>
+          <div className="hero-actions">
+            <a href="/lets-talk" className="hero-cta">Start a project →</a>
+            <a href="#artworks" className="hero-link">See my work</a>
+          </div>
+        </div>
       </section>
 
+      {/* one line sliding sideways on desktop; on phones each word is its own line (globals.css) */}
       <section className="about" id="about">
-        <h1> Artistic coder. MERN Specialist.</h1>
+        <h1>
+          {["Artistic", "coder.", "MERN", "Specialist."].map((w, i) => (
+            <span className="about-word" key={w}>
+              {i > 0 && " "}
+              <span>{w}</span>
+            </span>
+          ))}
+        </h1>
       </section>
 
       <section className="artwork" id="artworks">

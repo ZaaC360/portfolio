@@ -212,6 +212,7 @@ export default function Animations() {
         .to(".scene", { rotateX: 90, scale: 0.75, y: 110 }, 0)
         .to(".hero", { perspective: 6000 }, 0)
         .to(".plate", { boxShadow: "0 60px 120px rgba(0,0,0,0.25)", duration: 0.35 }, 0)
+        .to(".hero-intro", { opacity: 0, y: -30, duration: 0.15 }, 0) // phones only, hidden elsewhere
         .to(".text-upper", { z: 100 }, 0)
         .to(".layer-photo", { z: 200 }, 0)
         // shadow on the img, not the layer: filter on a layer would flatten its 3D edge
@@ -232,12 +233,26 @@ export default function Animations() {
       };
       gsap.ticker.add(trackMask);
 
-      // slide exactly the overflow, so the last word ends at the right edge on any screen size
+      // slide exactly the overflow, so the last word ends at the right edge on any screen size.
+      // Phones stack the words instead (no overflow, x stays 0), so the pin shrinks to nothing.
+      const phone = () => matchMedia("(max-width: 768px)").matches; // same breakpoint as globals.css
       const aboutH1 = document.querySelector(".about h1");
       gsap.to(aboutH1, {
         x: () => -(aboutH1.scrollWidth - aboutH1.clientWidth),
-        scrollTrigger: { trigger: ".about", start: "top top", end: "+=3000", scrub: 2, pin: true, invalidateOnRefresh: true },
+        scrollTrigger: { trigger: ".about", start: "top top", end: () => (phone() ? "+=1" : "+=3000"), scrub: 2, pin: true, invalidateOnRefresh: true },
       });
+      // phones: the stacked words rise out of their lines one after another as the section
+      // scrolls in (on desktop the offset is 0, so this does nothing)
+      gsap.fromTo(
+        ".about-word > span",
+        { yPercent: () => (phone() ? 105 : 0) },
+        {
+          yPercent: 0,
+          ease: "power2.out",
+          stagger: 0.25,
+          scrollTrigger: { trigger: ".about", start: "top 85%", end: "top 15%", scrub: 1, invalidateOnRefresh: true },
+        }
+      );
 
       // Selected Work: pinned for two screens of scroll, dropping one card at each quarter
       // (3 drops); scrolling back up stands them up again. Clicks still drop extra cards.
