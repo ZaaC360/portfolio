@@ -201,11 +201,14 @@ export default function Animations() {
         });
       }
 
+      const phone = () => matchMedia("(max-width: 768px)").matches; // same breakpoint as globals.css
+
       // Hero: tilt the scene back until every layer is edge-on (90deg) while they lift apart,
       // so the scroll ends on a stack of thin lines: plate -> CREATIVE -> photo -> DEVELOPER.
+      // Phones play it in less scroll: a screen is short, and the edge-on end is near empty.
       gsap.timeline({
         defaults: { ease: "none" },
-        scrollTrigger: { trigger: ".hero", start: "top top", end: "+=150%", scrub: 1, pin: true },
+        scrollTrigger: { trigger: ".hero", start: "top top", end: () => (phone() ? "+=80%" : "+=150%"), scrub: 1, pin: true, invalidateOnRefresh: true },
       })
         // y re-centres the stack (z lifts it upward); near-orthographic perspective at the end
         // flattens each edge-on layer into a thin line
@@ -235,7 +238,6 @@ export default function Animations() {
 
       // slide exactly the overflow, so the last word ends at the right edge on any screen size.
       // Phones stack the words instead (no overflow, x stays 0), so the pin shrinks to nothing.
-      const phone = () => matchMedia("(max-width: 768px)").matches; // same breakpoint as globals.css
       const aboutH1 = document.querySelector(".about h1");
       gsap.to(aboutH1, {
         x: () => -(aboutH1.scrollWidth - aboutH1.clientWidth),

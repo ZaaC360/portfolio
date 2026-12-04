@@ -89,6 +89,7 @@ export default function TumbleDeckShowcase({
   const sceneRef = React.useRef(null)
   const cardRefs = React.useRef([])
   const imgRefs = React.useRef([])
+  const nameRef = React.useRef(null)
   const slotK = React.useRef([])
   const state = React.useRef({ pos: 0, low: 0 })
   const geo = React.useRef({ h: 200, gap: 44 })
@@ -103,6 +104,12 @@ export default function TumbleDeckShowcase({
     s.low = Math.min(s.low, Math.floor(pos))
     const { gap } = geo.current
     const base = Math.floor(pos) - 2
+    // name of the card in front (or about to be), for the page to show if it wants (.td-name)
+    const front = wrap(Math.round(pos), n)
+    if (nameRef.current && s.front !== front) {
+      s.front = front
+      nameRef.current.textContent = cards[front]?.alt ?? ""
+    }
     cardRefs.current.forEach((el, j) => {
       const img = imgRefs.current[j]
       if (!el || !img || j >= pool) return
@@ -124,9 +131,10 @@ export default function TumbleDeckShowcase({
     })
   }, [depth, pool, cards, n])
 
-  // New images: re-point every slot on the next paint.
+  // New images: re-point every slot (and the name) on the next paint.
   React.useLayoutEffect(() => {
     slotK.current = []
+    state.current.front = undefined
   }, [cards])
 
   // Fit: the card, the deck above it and the floor card below all inside the
@@ -138,9 +146,13 @@ export default function TumbleDeckShowcase({
     const fit = () => {
       const W0 = root.clientWidth
       const H0 = root.clientHeight
-      const wFrac = W0 < 420 ? 0.76 : 0.655
-      const h = Math.max(60, Math.min((W0 * wFrac) / aspect, H0 * 0.42, 620))
-      const w = h * aspect
+      // phones: near full width and the screenshots' own 16:10, so a card shows a whole
+      // screen at a readable size instead of a thin letterbox strip
+      const narrow = W0 < 600
+      const wFrac = narrow ? 0.92 : 0.655
+      const a = narrow ? Math.min(aspect, 1.6) : aspect
+      const h = Math.max(60, Math.min((W0 * wFrac) / a, H0 * 0.42, 620))
+      const w = h * a
       const top = H0 / 2 - 0.62 * h
       geo.current = { h, gap: 0.24 * h }
       scene.style.perspective = `${6 * h}px`
@@ -324,6 +336,7 @@ export default function TumbleDeckShowcase({
           background: #000; opacity: var(--td-shade, 0);
         }
         .td-root:focus-visible { box-shadow: inset 0 0 0 2px #000; }
+        .td-name { display: none; }
         .td-sr {
           position: absolute; width: 1px; height: 1px; overflow: hidden;
           clip: rect(0 0 0 0); white-space: nowrap;
@@ -352,6 +365,8 @@ export default function TumbleDeckShowcase({
           </div>
         ))}
       </div>
+      {/* filled in paint(); hidden unless the page styles .td-name (the cards' alt text already names them) */}
+      <p ref={nameRef} className="td-name" aria-hidden="true" />
       <span className="td-sr" aria-live="polite">
         {clickOnly
           ? `${n} projects. Click or press the arrow keys to flip through them.`

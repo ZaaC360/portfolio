@@ -220,6 +220,13 @@ nav {
         top: var(--group-top);
     }
 
+    /* the plate hugs the poster: full height it tilts back as a big empty card */
+    .plate {
+        inset: auto 3vw;
+        top: calc(var(--group-top) - 3vw);
+        height: calc(var(--box) + 6vw);
+    }
+
     .hero-intro {
         position: absolute;
         left: 1rem;
@@ -516,6 +523,24 @@ nav {
 
     .deck-hint::after {
         content: "Tap to drop";
+    }
+}
+
+/* phones: the deck's cards are near full width (tumble-deck-showcase.jsx); the front card's
+   name sits under the floor card (--td-* are set on the deck root) */
+@media (max-width: 768px) {
+    .artwork .td-name {
+        display: block;
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: calc(var(--td-top) + var(--td-h) * 1.55);
+        text-align: center;
+        font-family: "MyFont";
+        font-weight: 500;
+        font-size: 40px;
+        line-height: 1;
+        text-transform: uppercase;
     }
 }
 
